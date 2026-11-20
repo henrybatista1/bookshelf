@@ -19,12 +19,12 @@ class BooksViewModel : ViewModel() {
     private val _uiState = MutableStateFlow<NetworkUiState>(NetworkUiState.Loading)
     val uiState: StateFlow<NetworkUiState> = _uiState
 
-    fun search() {
+    fun search(title: String) {
         viewModelScope.launch {
             _uiState.value = NetworkUiState.Loading
             var errorMsg = ""
             try {
-                val books = NetworkClient.bookApiService.getBooks()
+                val books = NetworkClient.bookApiService.getBooks(title)
                 _uiState.value = NetworkUiState.Success(books)
                 println("SUCCESS: Number of books found: ${books.list.size}")
             } catch (e: IOException) {
