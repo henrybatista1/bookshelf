@@ -1,0 +1,18 @@
+package com.example.bookshelf
+
+import androidx.room.Delete
+import androidx.room.Insert
+import androidx.room.OnConflictStrategy
+import androidx.room.Query
+import kotlinx.coroutines.flow.Flow
+
+interface BookDao {
+    @Query("SELECT * FROM book_entries")
+    fun getAllEntries(): Flow<List<BookEntity>>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertEntry(entry: BookEntity)
+
+    @Delete
+    suspend fun deleteEntry(entry: BookEntity)
+}
