@@ -5,7 +5,9 @@ import kotlinx.serialization.Serializable
 
 @Serializable
 data class Book(
-    @SerialName("title") val title: String
+    @SerialName("cover_i") val coverId: Int? = null,
+    @SerialName("title") val title: String,
+    @SerialName("author_name") val authors: List<String>? = null
 )
 
 @Serializable

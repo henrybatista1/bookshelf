@@ -9,14 +9,17 @@ import java.io.IOException
 
 sealed interface NetworkUiState {
 
+    object Idle : NetworkUiState
+
     object Loading : NetworkUiState
 
     data class Success(val books: Books) : NetworkUiState
 
     data class Error(val message: String) : NetworkUiState
 }
+
 class BooksViewModel : ViewModel() {
-    private val _uiState = MutableStateFlow<NetworkUiState>(NetworkUiState.Loading)
+    private val _uiState = MutableStateFlow<NetworkUiState>(NetworkUiState.Idle)
     val uiState: StateFlow<NetworkUiState> = _uiState
 
     fun search(title: String) {
