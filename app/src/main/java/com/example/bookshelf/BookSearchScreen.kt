@@ -4,11 +4,11 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Button
@@ -78,12 +78,9 @@ fun BookSearchScreen(innerPadding: PaddingValues, viewModel: BooksViewModel = vi
                 Button(search) {Text("Retry")}
             }
             is NetworkUiState.Success -> {
-                LazyColumn {
-                    item {
-                        for(book in state.books.list){
-                            DisplayBook(book)
-                            Spacer(Modifier.padding(bottom = 20.dp))
-                        }
+                LazyColumn(verticalArrangement = Arrangement.spacedBy(20.dp)) {
+                    items(state.books.list, {it.id}) {
+                        DisplayBook(it)
                     }
                 }
             }
