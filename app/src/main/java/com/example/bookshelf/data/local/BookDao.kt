@@ -1,11 +1,13 @@
 package com.example.bookshelf.data.local
 
+import androidx.room.Dao
 import androidx.room.Delete
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import kotlinx.coroutines.flow.Flow
 
+@Dao
 interface BookDao {
     @Query("SELECT * FROM book_entries")
     fun getAllEntries(): Flow<List<BookEntity>>
