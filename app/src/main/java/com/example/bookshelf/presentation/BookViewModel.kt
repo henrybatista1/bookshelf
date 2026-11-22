@@ -3,7 +3,7 @@ package com.example.bookshelf.presentation
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.bookshelf.data.remote.NetworkClient
-import com.example.bookshelf.domain.model.Books
+import com.example.bookshelf.domain.model.Book
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
@@ -15,7 +15,7 @@ sealed interface NetworkUiState {
 
     object Loading : NetworkUiState
 
-    data class Success(val books: Books) : NetworkUiState
+    data class Success(val books: List<Book>) : NetworkUiState
 
     data class Error(val message: String) : NetworkUiState
 }
@@ -30,7 +30,7 @@ class BooksViewModel : ViewModel() {
             var errorMsg = ""
             try {
                 val books = NetworkClient.bookApiService.getBooks(title)
-                _uiState.value = NetworkUiState.Success(books)
+                _uiState.value = NetworkUiState.Success(books.list)
                 println("SUCCESS: Number of books found: ${books.list.size}")
             } catch (e: IOException) {
                 errorMsg = "Network failure. Check internet connection.\n ${e.localizedMessage}"

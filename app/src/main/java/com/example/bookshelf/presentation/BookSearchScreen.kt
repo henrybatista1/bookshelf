@@ -81,7 +81,7 @@ fun BookSearchScreen(innerPadding: PaddingValues, viewModel: BooksViewModel = vi
             }
             is NetworkUiState.Success -> {
                 LazyColumn(verticalArrangement = Arrangement.spacedBy(20.dp)) {
-                    items(state.books.list, {it.id}) {
+                    items(state.books, {it.id}) {
                         DisplayBook(it)
                     }
                 }
