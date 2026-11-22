@@ -4,8 +4,12 @@ import com.example.bookshelf.domain.model.Book
 import com.example.bookshelf.domain.repository.BookRepository
 import kotlinx.coroutines.flow.Flow
 
+class SearchBooksUseCase(private val repository: BookRepository) {
+    suspend operator fun invoke(title: String) = repository.searchBooks(title)
+}
+
 class GetBooksUseCase(private val repository: BookRepository) {
-    operator fun invoke(): Flow<List<Book>> = repository.getAllEntries()
+    operator fun invoke() = repository.getAllEntries()
 }
 
 class AddBookUseCase(private val repository: BookRepository) {
