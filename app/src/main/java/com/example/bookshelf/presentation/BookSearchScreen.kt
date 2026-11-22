@@ -42,7 +42,7 @@ import com.example.bookshelf.domain.model.Book
 fun BookSearchScreen(innerPadding: PaddingValues, viewModel: BooksViewModel = viewModel()){
     var title by rememberSaveable{ mutableStateOf("") }
     val uiState by viewModel.uiState.collectAsState()
-    val search = {viewModel.search(title)}
+    val search = {viewModel.searchBooks(title)}
 
     Column(
         Modifier
