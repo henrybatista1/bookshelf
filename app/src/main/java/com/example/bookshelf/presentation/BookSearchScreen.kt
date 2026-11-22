@@ -92,17 +92,6 @@ fun BookSearchScreen(innerPadding: PaddingValues, viewModel: BooksViewModel = vi
 
 }
 
-private fun getAuthors(authorList: List<String>?): String {
-    if(authorList.isNullOrEmpty()) return "Author Unknown"
-
-    var authors = ""
-
-    for(author in authorList){
-        authors += "$author, "
-    }
-    return  authors.substring(0, authors.length - 2)
-}
-
 private fun Int.toBookCoverURL() = "https://covers.openlibrary.org/b/id/$this-M.jpg"
 
 @Composable
@@ -125,7 +114,7 @@ fun DisplayBook(book: Book){
 
         Column(Modifier.weight(3f), Arrangement.spacedBy(5.dp)){
             Text(book.title, fontWeight = FontWeight.Bold, fontSize = 20.sp)
-            Text(getAuthors(book.authors), fontSize = 13.sp)
+            Text(book.authors, fontSize = 13.sp)
         }
     }
 }
