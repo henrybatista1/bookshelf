@@ -8,6 +8,7 @@ import com.example.bookshelf.domain.usecase.AddBookUseCase
 import com.example.bookshelf.domain.usecase.DeleteBookUseCase
 import com.example.bookshelf.domain.usecase.GetBooksUseCase
 import com.example.bookshelf.domain.usecase.SearchBooksUseCase
+import com.example.bookshelf.domain.usecase.UpdateBookUseCase
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -31,6 +32,7 @@ class BooksViewModel(
     getBooksUseCase: GetBooksUseCase,
     private val addBookUseCase: AddBookUseCase,
     private val deleteBookUseCase: DeleteBookUseCase,
+    private val updateBookUseCase: UpdateBookUseCase
 ) : ViewModel() {
     private val _uiState = MutableStateFlow<NetworkUiState>(NetworkUiState.Idle)
     val uiState: StateFlow<NetworkUiState> = _uiState
@@ -54,6 +56,12 @@ class BooksViewModel(
         }
     }
 
+    fun updateEntry(book: Book) {
+        viewModelScope.launch {
+            updateBookUseCase(book)
+        }
+    }
+
     fun searchBooks(title: String) {
         viewModelScope.launch {
             _uiState.value = NetworkUiState.Loading
@@ -73,7 +81,8 @@ class BooksViewModelFactory(
     private val searchBooksUseCase: SearchBooksUseCase,
     private val getBooksUseCase: GetBooksUseCase,
     private val addBookUseCase: AddBookUseCase,
-    private val deleteBookUseCase: DeleteBookUseCase
+    private val deleteBookUseCase: DeleteBookUseCase,
+    private val updateBookUseCase: UpdateBookUseCase
 ) : ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         if (modelClass.isAssignableFrom(BooksViewModel::class.java)) {
@@ -82,7 +91,8 @@ class BooksViewModelFactory(
                 searchBooksUseCase,
                 getBooksUseCase,
                 addBookUseCase,
-                deleteBookUseCase
+                deleteBookUseCase,
+                updateBookUseCase
             ) as T
         }
         throw IllegalArgumentException("Unknown ViewModel class")

@@ -10,6 +10,7 @@ data class Book(
     @SerialName("title") val title: String,
     @SerialName("author_name") private val authorList: List<String>? = null,
     @SerialName("cover_i") val coverId: Int? = null,
+    val isCompleted: Boolean = false
 ){
     val authors: String
         get() = authorList?.joinToString()?.ifEmpty { "Author Unknown" } ?: "Author Unknown"

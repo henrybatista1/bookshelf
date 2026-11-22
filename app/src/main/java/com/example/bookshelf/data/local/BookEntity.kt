@@ -8,5 +8,6 @@ data class BookEntity(
     @PrimaryKey val id: String,
     val title: String,
     val authors: String,
-    val coverId: Int? = null,
+    val coverId: Int?,
+    val isCompleted: Boolean = false
 )

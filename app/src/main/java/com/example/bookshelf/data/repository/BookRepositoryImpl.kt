@@ -26,4 +26,8 @@ class BookRepositoryImpl(private val dao: BookDao): BookRepository {
         dao.deleteEntry(book.toEntity())
     }
 
+    override suspend fun updateEntry(book: Book) {
+        dao.updateEntry(book.toEntity())
+    }
+
 }

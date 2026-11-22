@@ -23,3 +23,9 @@ class DeleteBookUseCase(private val repository: BookRepository) {
         repository.deleteEntry(book)
     }
 }
+
+class UpdateBookUseCase(private val repository: BookRepository) {
+    suspend operator fun invoke(book: Book) {
+        repository.updateEntry(book)
+    }
+}

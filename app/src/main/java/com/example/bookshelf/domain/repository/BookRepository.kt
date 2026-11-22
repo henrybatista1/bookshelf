@@ -8,4 +8,5 @@ interface BookRepository {
     fun getAllEntries(): Flow<List<Book>>
     suspend fun addEntry(book: Book)
     suspend fun deleteEntry(book: Book)
+    suspend fun updateEntry(book: Book)
 }

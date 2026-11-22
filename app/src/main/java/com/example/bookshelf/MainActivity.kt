@@ -12,6 +12,7 @@ import com.example.bookshelf.domain.usecase.AddBookUseCase
 import com.example.bookshelf.domain.usecase.DeleteBookUseCase
 import com.example.bookshelf.domain.usecase.GetBooksUseCase
 import com.example.bookshelf.domain.usecase.SearchBooksUseCase
+import com.example.bookshelf.domain.usecase.UpdateBookUseCase
 import com.example.bookshelf.presentation.BookSearchScreen
 import com.example.bookshelf.presentation.BooksViewModelFactory
 import com.example.bookshelf.ui.theme.BookShelfTheme
@@ -27,7 +28,8 @@ class MainActivity : ComponentActivity() {
             SearchBooksUseCase(repository),
             GetBooksUseCase(repository),
             AddBookUseCase(repository),
-            DeleteBookUseCase(repository)
+            DeleteBookUseCase(repository),
+            UpdateBookUseCase(repository)
         )
         setContent {
             BookShelfTheme {
