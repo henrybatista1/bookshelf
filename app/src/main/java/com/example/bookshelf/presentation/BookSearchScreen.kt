@@ -1,4 +1,4 @@
-package com.example.bookshelf
+package com.example.bookshelf.presentation
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -35,6 +35,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import coil.compose.AsyncImage
+import com.example.bookshelf.R
+import com.example.bookshelf.domain.model.Book
 
 @Composable
 fun BookSearchScreen(innerPadding: PaddingValues, viewModel: BooksViewModel = viewModel()){

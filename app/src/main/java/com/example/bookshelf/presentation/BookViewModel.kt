@@ -1,7 +1,9 @@
-package com.example.bookshelf
+package com.example.bookshelf.presentation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.bookshelf.data.remote.NetworkClient
+import com.example.bookshelf.domain.model.Books
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch

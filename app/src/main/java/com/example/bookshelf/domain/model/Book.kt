@@ -1,4 +1,4 @@
-package com.example.bookshelf
+package com.example.bookshelf.domain.model
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable

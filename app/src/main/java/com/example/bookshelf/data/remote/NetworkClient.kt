@@ -1,4 +1,4 @@
-package com.example.bookshelf
+package com.example.bookshelf.data.remote
 
 import com.jakewharton.retrofit2.converter.kotlinx.serialization.asConverterFactory
 import kotlinx.serialization.json.Json

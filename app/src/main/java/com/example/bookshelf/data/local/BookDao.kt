@@ -1,4 +1,4 @@
-package com.example.bookshelf
+package com.example.bookshelf.data.local
 
 import androidx.room.Delete
 import androidx.room.Insert

@@ -1,5 +1,6 @@
-package com.example.bookshelf
+package com.example.bookshelf.data.remote
 
+import com.example.bookshelf.domain.model.Books
 import retrofit2.http.GET
 import retrofit2.http.Query
 
