@@ -1,4 +1,4 @@
-package com.example.bookshelf.presentation
+package com.example.bookshelf.presentation.screens
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -16,6 +16,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.bookshelf.domain.model.Book
+import com.example.bookshelf.presentation.booklist.BookList
+import com.example.bookshelf.presentation.viewmodel.BooksViewModel
 
 @Composable
 fun MyLibraryScreen (viewModel: BooksViewModel) {
@@ -31,10 +33,13 @@ fun MyLibraryScreen (viewModel: BooksViewModel) {
             )
         }
         else {
-            BookList(entries, onDelete = { viewModel.deleteEntry(it) } ) { book ->
-                Row(horizontalArrangement = Arrangement.spacedBy(20.dp), verticalAlignment = Alignment.CenterVertically) {
+            BookList(entries, onDelete = { viewModel.deleteEntry(it) }) { book ->
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(20.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
                     Text(if (book.isCompleted) "Completed" else "Reading")
-                    Switch(book.isCompleted, {viewModel.updateEntry(book.toggled()) })
+                    Switch(book.isCompleted, { viewModel.updateEntry(book.toggled()) })
                 }
             }
         }

@@ -1,4 +1,4 @@
-package com.example.bookshelf.presentation
+package com.example.bookshelf.presentation.navigation
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -20,6 +20,11 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.example.bookshelf.presentation.icons.MenuBookIcon
+import com.example.bookshelf.presentation.icons.SearchIcon
+import com.example.bookshelf.presentation.screens.BookSearchScreen
+import com.example.bookshelf.presentation.screens.MyLibraryScreen
+import com.example.bookshelf.presentation.viewmodel.BooksViewModel
 
 private const val SEARCH = "search"
 private const val LIBRARY = "library"

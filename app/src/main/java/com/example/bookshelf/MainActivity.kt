@@ -12,8 +12,8 @@ import com.example.bookshelf.domain.usecase.DeleteBookUseCase
 import com.example.bookshelf.domain.usecase.GetBooksUseCase
 import com.example.bookshelf.domain.usecase.SearchBooksUseCase
 import com.example.bookshelf.domain.usecase.UpdateBookUseCase
-import com.example.bookshelf.presentation.BooksViewModelFactory
-import com.example.bookshelf.presentation.Navigation
+import com.example.bookshelf.presentation.viewmodel.BooksViewModelFactory
+import com.example.bookshelf.presentation.navigation.Navigation
 import com.example.bookshelf.ui.theme.BookShelfTheme
 
 class MainActivity : ComponentActivity() {

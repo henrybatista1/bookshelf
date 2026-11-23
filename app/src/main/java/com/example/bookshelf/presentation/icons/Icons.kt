@@ -1,4 +1,4 @@
-package com.example.bookshelf.presentation
+package com.example.bookshelf.presentation.icons
 
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.MenuBook

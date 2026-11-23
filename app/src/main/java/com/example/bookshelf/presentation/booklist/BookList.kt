@@ -1,4 +1,4 @@
-package com.example.bookshelf.presentation
+package com.example.bookshelf.presentation.booklist
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -25,6 +25,7 @@ import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
 import com.example.bookshelf.R
 import com.example.bookshelf.domain.model.Book
+import com.example.bookshelf.presentation.icons.DeleteIcon
 
 private fun Int.space() = Arrangement.spacedBy(this.dp)
 @Composable
