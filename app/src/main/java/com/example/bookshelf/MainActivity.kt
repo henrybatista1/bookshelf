@@ -4,7 +4,6 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.material3.Scaffold
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.bookshelf.data.local.BookDatabase
 import com.example.bookshelf.data.repository.BookRepositoryImpl
@@ -13,8 +12,8 @@ import com.example.bookshelf.domain.usecase.DeleteBookUseCase
 import com.example.bookshelf.domain.usecase.GetBooksUseCase
 import com.example.bookshelf.domain.usecase.SearchBooksUseCase
 import com.example.bookshelf.domain.usecase.UpdateBookUseCase
-import com.example.bookshelf.presentation.BookSearchScreen
 import com.example.bookshelf.presentation.BooksViewModelFactory
+import com.example.bookshelf.presentation.Navigation
 import com.example.bookshelf.ui.theme.BookShelfTheme
 
 class MainActivity : ComponentActivity() {
@@ -33,9 +32,7 @@ class MainActivity : ComponentActivity() {
         )
         setContent {
             BookShelfTheme {
-                Scaffold {
-                    BookSearchScreen(it, viewModel(factory = factory))
-                }
+                Navigation(viewModel(factory = factory))
             }
         }
     }
