@@ -20,7 +20,8 @@ import androidx.compose.ui.Modifier
 fun BookSearchScreen(viewModel: BooksViewModel){
     var title by rememberSaveable{ mutableStateOf("") }
     val uiState by viewModel.uiState.collectAsState()
-    val search = {viewModel.searchBooks(title)}
+    val entries by viewModel.entries.collectAsState()
+    val search = { viewModel.searchBooks(title) }
 
     Row(verticalAlignment = Alignment.CenterVertically) {
         OutlinedTextField(
@@ -52,9 +53,12 @@ fun BookSearchScreen(viewModel: BooksViewModel){
         }
         is NetworkUiState.Success -> {
             BookList(state.books) { book ->
-                Button( { viewModel.addEntry(book) } ) {Text("Add To Library")}
+                val isSaved = entries.any{ it.id == book.id }
+                val text = if(isSaved) "Saved in Library" else "Add To Library"
+                Button( { viewModel.addEntry(book) } , enabled = !isSaved) {
+                    Text(text)
+                }
             }
         }
     }
-
 }
