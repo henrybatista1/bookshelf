@@ -55,6 +55,7 @@ fun BookSearchScreen(innerPadding: PaddingValues, viewModel: BooksViewModel = vi
         Row(verticalAlignment = Alignment.CenterVertically) {
             OutlinedTextField(
                 value = title,
+                modifier = Modifier.weight(1f),
                 onValueChange = { title = it },
                 singleLine = true,
                 label = {Text("Search for Books")}
@@ -80,49 +81,10 @@ fun BookSearchScreen(innerPadding: PaddingValues, viewModel: BooksViewModel = vi
                 Button(search) {Text("Retry")}
             }
             is NetworkUiState.Success -> {
-                LazyColumn(verticalArrangement = Arrangement.spacedBy(20.dp)) {
-                    items(state.books, {it.id}) {
-                        DisplayBook(it)
-                    }
-                }
+                BookList(state.books, onAdd = { viewModel.addEntry(it) })
             }
         }
 
     }
 
-}
-
-private fun Int.toBookCoverURL() = "https://covers.openlibrary.org/b/id/$this-M.jpg"
-
-@Composable
-fun BookCover(modifier: Modifier, coverId: Int?, title: String) {
-    AsyncImage(
-        modifier = modifier,
-        model = coverId?.toBookCoverURL(),
-        contentDescription = "Book cover of $title",
-        contentScale = ContentScale.Crop,
-        placeholder = painterResource(R.drawable.outline_refresh_24),
-        error = painterResource(R.drawable.outline_error_24)
-    )
-}
-
-@Composable
-fun DisplayBook(book: Book){
-    Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(20.dp)) {
-
-        BookCover(Modifier.weight(1f).fillMaxSize(), book.coverId, book.title)
-
-        Column(Modifier.weight(3f), Arrangement.spacedBy(5.dp)){
-            Text(book.title, fontWeight = FontWeight.Bold, fontSize = 20.sp)
-            Text(book.authors, fontSize = 13.sp)
-        }
-    }
-}
-
-@Composable
-@Preview
-fun BookSearchScreenPreview(){
-    Scaffold {
-        BookSearchScreen(it)
-    }
 }
