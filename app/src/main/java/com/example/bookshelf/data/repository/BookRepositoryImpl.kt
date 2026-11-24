@@ -1,13 +1,11 @@
 package com.example.bookshelf.data.repository
 
-import com.example.bookshelf.domain.model.Book
 import com.example.bookshelf.data.local.BookDao
 import com.example.bookshelf.data.mapper.toBook
 import com.example.bookshelf.data.mapper.toEntity
 import com.example.bookshelf.data.remote.NetworkClient
-import com.example.bookshelf.domain.model.Books
+import com.example.bookshelf.domain.model.Book
 import com.example.bookshelf.domain.repository.BookRepository
-import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 
 class BookRepositoryImpl(private val dao: BookDao): BookRepository {
