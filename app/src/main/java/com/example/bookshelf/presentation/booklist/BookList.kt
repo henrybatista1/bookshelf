@@ -15,17 +15,22 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
-import com.example.bookshelf.R
 import com.example.bookshelf.domain.model.Book
-import com.example.bookshelf.presentation.icons.DeleteIcon
+import com.example.bookshelf.presentation.icons.AppIcon
 
 private fun Int.space() = Arrangement.spacedBy(this.dp)
 @Composable
@@ -63,8 +68,9 @@ private fun DisplayBook(book: Book, onDelete: ((Book) -> Unit)? = null, rowConte
                 )
             }
         }
-
-        onDelete?.let { IconButton({ onDelete(book) }, Modifier.fillMaxHeight()) { DeleteIcon() } }
+        onDelete?.let {
+            IconButton({ onDelete(book) }, Modifier.fillMaxHeight()) { AppIcon(AppIcon.Delete) }
+        }
     }
 
 }
@@ -73,12 +79,17 @@ private fun Int.toBookCoverURL() = "https://covers.openlibrary.org/b/id/$this-M.
 
 @Composable
 private fun BookCover(modifier: Modifier, coverId: Int?, title: String) {
+    var isLoaded by remember(coverId) { mutableStateOf(false) }
+    val bookIcon = rememberVectorPainter(AppIcon.Book.imageVector)
+
     AsyncImage(
         modifier = modifier,
         model = coverId?.toBookCoverURL(),
         contentDescription = "Book cover of $title",
         contentScale = ContentScale.Fit,
-        placeholder = painterResource(R.drawable.outline_refresh_24),
-        error = painterResource(R.drawable.outline_error_24)
+        placeholder = bookIcon,
+        error = bookIcon,
+        onSuccess = { isLoaded = true },
+        colorFilter = if(isLoaded) null else ColorFilter.tint(Color.Gray)
     )
 }

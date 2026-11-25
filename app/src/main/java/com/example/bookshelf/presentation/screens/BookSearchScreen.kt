@@ -16,9 +16,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import com.example.bookshelf.presentation.booklist.BookList
+import com.example.bookshelf.presentation.icons.AppIcon
 import com.example.bookshelf.presentation.viewmodel.BooksViewModel
 import com.example.bookshelf.presentation.viewmodel.NetworkUiState
-import com.example.bookshelf.presentation.icons.SearchIcon
 
 @Composable
 fun BookSearchScreen(viewModel: BooksViewModel){
@@ -36,11 +36,8 @@ fun BookSearchScreen(viewModel: BooksViewModel){
             label = {Text("Search for Books")}
         )
 
-        IconButton(
-            search,
-            enabled = title.isNotBlank() && uiState != NetworkUiState.Loading
-        ) {
-            SearchIcon()
+        IconButton(onClick = search, enabled = title.isNotBlank() && uiState != NetworkUiState.Loading){
+            AppIcon(AppIcon.Search)
         }
     }
 
