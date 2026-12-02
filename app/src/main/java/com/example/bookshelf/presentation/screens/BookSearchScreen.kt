@@ -1,6 +1,11 @@
 package com.example.bookshelf.presentation.screens
 
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.IconButton
@@ -15,6 +20,9 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.unit.dp
 import com.example.bookshelf.presentation.booklist.BookList
 import com.example.bookshelf.presentation.icons.AppIcon
 import com.example.bookshelf.presentation.viewmodel.BooksViewModel
@@ -25,7 +33,11 @@ fun BookSearchScreen(viewModel: BooksViewModel){
     var title by rememberSaveable{ mutableStateOf("") }
     val uiState by viewModel.uiState.collectAsState()
     val entries by viewModel.entries.collectAsState()
-    val search = { viewModel.searchBooks(title) }
+    val focusManager = LocalFocusManager.current
+    val search = {
+        viewModel.searchBooks(title)
+        focusManager.clearFocus()
+    }
 
     Row(verticalAlignment = Alignment.CenterVertically) {
         OutlinedTextField(
@@ -33,7 +45,9 @@ fun BookSearchScreen(viewModel: BooksViewModel){
             modifier = Modifier.weight(1f),
             onValueChange = { title = it },
             singleLine = true,
-            label = {Text("Search for Books")}
+            label = {Text("Search for Books")},
+            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+            keyboardActions = KeyboardActions(onSearch = { search() })
         )
 
         IconButton(onClick = search, enabled = title.isNotBlank() && uiState != NetworkUiState.Loading){
@@ -46,7 +60,9 @@ fun BookSearchScreen(viewModel: BooksViewModel){
         is NetworkUiState.Idle -> {}
 
         is NetworkUiState.Loading -> {
-            CircularProgressIndicator()
+            Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                CircularProgressIndicator(Modifier.size(60.dp))
+            }
         }
         is NetworkUiState.Error -> {
             Text(text = state.message, color = MaterialTheme.colorScheme.error)
