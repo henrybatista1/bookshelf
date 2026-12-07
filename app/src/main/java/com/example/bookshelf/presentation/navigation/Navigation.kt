@@ -28,9 +28,22 @@ import com.example.bookshelf.presentation.icons.AppIcon
 import com.example.bookshelf.presentation.screens.BookSearchScreen
 import com.example.bookshelf.presentation.screens.MyLibraryScreen
 import com.example.bookshelf.presentation.viewmodel.BooksViewModel
+import kotlinx.serialization.Serializable
 
-private const val SEARCH = "search"
-private const val LIBRARY = "library"
+@Serializable
+private sealed class Route(val title: String, val label: String){
+    abstract val appIcon: AppIcon
+}
+
+@Serializable
+private object Search : Route("BookShelf", "Search") {
+    override val appIcon: AppIcon = AppIcon.Search
+}
+
+@Serializable
+private object Library: Route("My Library", "My Library") {
+    override val appIcon: AppIcon = AppIcon.Library
+}
 
 @Composable
 fun Navigation(viewModel: BooksViewModel) {
@@ -38,16 +51,17 @@ fun Navigation(viewModel: BooksViewModel) {
 
     NavHost(
         navController = navController,
-        startDestination = SEARCH,
+        startDestination = Search,
         modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)
     ) {
-        composable(route = SEARCH) {
-            Screen(SEARCH, { navController.navigate(LIBRARY) }) {
+        composable<Search> {
+            Screen(Search, { navController.navigate(it) }) {
                 BookSearchScreen(viewModel)
             }
         }
-        composable(route = LIBRARY) {
-            Screen(LIBRARY, { navController.navigate(SEARCH) }) {
+
+        composable<Library> {
+            Screen(Library, { navController.navigate(it) }) {
                 MyLibraryScreen(viewModel)
             }
         }
@@ -55,13 +69,13 @@ fun Navigation(viewModel: BooksViewModel) {
 }
 
 @Composable
-private fun RowScope.NavigationBarItem(selected: Boolean, onNavigate: () -> Unit, icon: @Composable () -> Unit, label: String) {
+private fun RowScope.NavigationBarItem(route: Route, selected: Boolean, onNavigate: (Route) -> Unit) {
     NavigationBarItem(
         selected = selected,
-        onClick = onNavigate,
-        icon = icon,
+        onClick = { onNavigate(route) },
+        icon = { AppIcon(route.appIcon) },
         enabled = !selected,
-        label = { Text(label) },
+        label = { Text(route.label) },
         colors = with(NavigationBarItemDefaults.colors()) {
             copy(
                 disabledIconColor = if(selected) selectedIconColor else unselectedIconColor,
@@ -73,21 +87,19 @@ private fun RowScope.NavigationBarItem(selected: Boolean, onNavigate: () -> Unit
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun Screen(route: String, onNavigate: ()-> Unit, content: @Composable (ColumnScope.() -> Unit)) {
-    val isLibrary = route == LIBRARY
-    val title = if(isLibrary) "My Library" else "BookShelf"
+private fun Screen(selected: Route, onNavigate: (Route) -> Unit, content: @Composable (ColumnScope.() -> Unit)) {
 
     Scaffold(
         topBar = {
             TopAppBar(
                 modifier = Modifier.padding(end = 18.dp),
-                title = { Text(title, fontWeight = FontWeight.Bold) },
+                title = { Text(selected.title, fontWeight = FontWeight.Bold) },
                 )
         },
         bottomBar = {
             NavigationBar(Modifier.height(63.dp)){
-                NavigationBarItem(!isLibrary, onNavigate, { AppIcon(AppIcon.Search) }, "Search")
-                NavigationBarItem(isLibrary, onNavigate, { AppIcon(AppIcon.Library)}, "My Library")
+                NavigationBarItem(Search, selected == Search, onNavigate)
+                NavigationBarItem(Library, selected == Library, onNavigate)
             }
         }
     ) {
@@ -100,6 +112,5 @@ private fun Screen(route: String, onNavigate: ()-> Unit, content: @Composable (C
             Alignment.CenterHorizontally,
             content
         )
-
     }
 }
